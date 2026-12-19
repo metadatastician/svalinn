@@ -28,7 +28,7 @@ jobs:
           repository: hyperpolymath/casket-ssg
           path: .casket-ssg
       - name: Setup GHCup
-        uses: haskell-actions/setup@v2.12.1 # NOSONAR — pin authority is .github/workflows/actions.lock (sha1-6037f33647c3f17758a2356c80fc4a53d7e0685d)
+        uses: haskell-actions/setup@v2.13.0 # NOSONAR — pin authority is .github/workflows/actions.lock (sha1-6037f33647c3f17758a2356c80fc4a53d7e0685d)
         with:
           ghc-version: '9.8.2'
           cabal-version: '3.10'
@@ -93,7 +93,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v6.0.0
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5.0.0
+        uses: actions/upload-pages-artifact@v5.0.1
         with:
           path: '_site'
   deploy:
