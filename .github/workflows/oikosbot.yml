@@ -32,10 +32,12 @@ jobs:
           mode: report
           path: .
           output: results.sarif
-          image: ghcr.io/hyperpolymath/oikos@sha256:aa2b409a313f9e1c67cb1d56cabc5ef087af0da39ab2767fefd196f383ed1888
+          # Legacy oikos package denies anonymous pull (GHCR token DENIED,
+          # re-verified 2027-01-02); paretobot digest resolves anonymously.
+          image: ghcr.io/hyperpolymath/paretobot@sha256:8f210ca489a70d6703bb3bb46216d8c92d22450632d2bb6e94d3cf8960f530e4
 
       - name: Upload SARIF to GitHub Security
-        if: always()
+        if: ${{ !cancelled() && hashFiles('results.sarif') != '' }}
         uses: github/codeql-action/upload-sarif@v4.39.7
         with:
           sarif_file: results.sarif
